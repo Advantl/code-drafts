@@ -57,6 +57,23 @@
 | `GoogleSheets` | Работает с Google Sheets |
 | `EmailSender` | Отправляет письма |
 
+**Этапы работы**
+
+| Этап | Что реализовать |
+| :---: | :--- |
+| **1** | `config/settings.py` — настройки |
+| **2** | `database/database.py` — подключение к PostgreSQL |
+| **3** | `clients/api_client.py` — получение данных из API |
+| **4** | `parsers/activity_parser.py` — обработка JSON |
+| **5** | `models/activity.py` — модель активности |
+| **6** | `database/repositories/activity_repository.py` — сохранение данных |
+| **7** | `jobs/historical_job.py` — историческая загрузка |
+| **8** | `jobs/daily_job.py` — ежедневная загрузка |
+| **9** | `container.py` — сборка компонентов |
+| **10** | `main.py` — управление сценариями |
+| **11** | `services/` — расчёты и отчёты |
+| **12** | `Cron` — автоматизация |
+
 
 ## Архитектура
 
