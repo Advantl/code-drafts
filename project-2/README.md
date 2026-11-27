@@ -39,7 +39,7 @@
 
 **Общая схема**
 
-![Общая схема](project-2/schema.png)
+![Общая схема](code-drafts/project-2/schema.png)
 
 **Модель ответственности**
 
