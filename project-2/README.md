@@ -1,5 +1,4 @@
-# ETL-Project
-Python-based ETL pipeline
+# Python-based ETL pipeline
 
 ## Schemes
 
@@ -40,7 +39,7 @@ Python-based ETL pipeline
 
 **Общая схема**
 
-![Общая схема](schema.png.png)
+![Общая схема](project-2/schema.png.png)
 
 **Модель ответственности**
 
