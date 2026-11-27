@@ -1,6 +1,64 @@
 # ETL-Project
 Python-based ETL pipeline
 
+## Schemes
+
+                Запуск программы
+                      |
+                      v
+                    main.py
+                      |
+                      v
+                Загрузка настроек (config/settings.py)
+                      |
+                      v
+                Создание объектов (container.py)
+                      |
+                      v
+                Выбор сценария
+                      |
+                      +----------------------+
+                      |                      |
+                      v                      v
+                HistoricalJob             DailyJob
+                      |                      |
+                      v                      v
+                run()                     run()
+                      |                      |
+                      v                      v
+                Историческая              Ежедневная
+                загрузка                  загрузка
+                      |                      |
+                      +----------+-----------+
+                                 |
+                                 v
+                       Завершение работы
+                                 |
+                                 v
+                       Закрытие ресурсов
+
+
+**Общая схема**
+
+![Общая схема](schema.png.png)
+
+**Модель ответственности**
+
+| Компонент | Создаёт / использует |
+| :--- | :--- |
+| `main.py` | Вызывает Container и выбирает Job |
+| `container.py` | Создаёт и связывает объекты |
+| `HistoricalJob` | Получает зависимости и выполняет историческую загрузку |
+| `DailyJob` | Получает зависимости и выполняет ежедневную загрузку |
+| `ApiClient` | Работает с API |
+| `Database` | Управляет подключением к PostgreSQL |
+| `ActivityRepository` | Выполняет операции с данными в БД |
+| `ActivityParser` | Преобразует JSON в нужные модели |
+| `MetricsCalculator` | Рассчитывает показатели |
+| `GoogleSheets` | Работает с Google Sheets |
+| `EmailSender` | Отправляет письма |
+
+
 ## Архитектура
 
         student_activity_tracker/
